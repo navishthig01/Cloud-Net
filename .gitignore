@@ -1,0 +1,47 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Python tools
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Frontend build
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Alembic local artifacts
+
+datasets/HDFS/HDFS_v1.zip
+
+datasets/HDFS/extracted/preprocessed/HDFS.npz
+datasets/HDFS/extracted/preprocessed/Event_occurrence_matrix.csv
+datasets/HDFS/extracted/preprocessed/Event_traces.csv
