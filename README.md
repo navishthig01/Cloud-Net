@@ -124,7 +124,6 @@ The React frontend includes eight modules:
 
 ### Self-Healing
 ![Self-Healing](docs/screenshots/self-healing.png)
-
 ## Project Structure
 
 ```text
