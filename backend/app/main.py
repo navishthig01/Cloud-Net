@@ -32,6 +32,7 @@ from app.models.models import (
 )
 
 from app.api.live_logs import router as live_logs_router
+from app.api.external_log_ingestion import router as external_log_ingestion_router
 
 from app.services.incident_management.incident_manager import (
     process_incidents,
@@ -133,6 +134,7 @@ app = FastAPI(
 
 # Register live log WebSocket router
 app.include_router(live_logs_router)
+app.include_router(external_log_ingestion_router)
 
 
 # --------------------------------------------------
@@ -664,4 +666,5 @@ def docker_recovery_history(
         })
 
     return history
+
 
