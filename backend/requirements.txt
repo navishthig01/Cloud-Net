@@ -37,3 +37,5 @@ xgboost==3.5.0
 websockets==17.4
 
 python-multipart==0.0.37
+
+docker==7.1.0
