@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import {
   BrainCircuit,
@@ -8,7 +8,7 @@ import {
   BarChart3
 } from 'lucide-react'
 
-const API_URL = 'http://127.0.0.1:8001/api/ml/model-performance'
+const API_URL = `${getApiBaseUrl()}/api/ml/model-performance`
 
 function MetricCard({ title, value, icon: Icon, description }) {
   return (
@@ -345,3 +345,4 @@ function ModelPerformance() {
 }
 
 export default ModelPerformance
+

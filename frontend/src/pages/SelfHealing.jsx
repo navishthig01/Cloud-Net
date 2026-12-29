@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useState } from 'react'
 import {
   ShieldCheck,
@@ -13,7 +13,7 @@ import {
   Zap
 } from 'lucide-react'
 
-const API_BASE = 'http://127.0.0.1:8001'
+const API_BASE = getApiBaseUrl()
 
 async function apiRequest(url, options = {}) {
   const response = await fetch(`${API_BASE}${url}`, options)
@@ -375,11 +375,11 @@ function SelfHealing() {
         </div>
 
         <ul className="mt-5 space-y-3 text-sm text-slate-600">
-          <li>• Only allowlisted containers can be recovered.</li>
-          <li>• Maximum 2 recovery attempts per cooldown window.</li>
-          <li>• Cooldown duration: 60 seconds.</li>
-          <li>• Application health verification is handled by the backend.</li>
-          <li>• Recovery actions are recorded in PostgreSQL.</li>
+          <li>â€¢ Only allowlisted containers can be recovered.</li>
+          <li>â€¢ Maximum 2 recovery attempts per cooldown window.</li>
+          <li>â€¢ Cooldown duration: 60 seconds.</li>
+          <li>â€¢ Application health verification is handled by the backend.</li>
+          <li>â€¢ Recovery actions are recorded in PostgreSQL.</li>
         </ul>
       </div>
 
@@ -391,3 +391,4 @@ function SelfHealing() {
 }
 
 export default SelfHealing
+

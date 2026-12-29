@@ -1,4 +1,5 @@
-﻿
+﻿import os
+
 from io import BytesIO
 from pathlib import Path
 import json
@@ -138,12 +139,21 @@ app.include_router(live_logs_router)
 # CORS CONFIGURATION
 # --------------------------------------------------
 
+frontend_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+configured_origins = os.getenv("FRONTEND_URL", "")
+frontend_origins.extend(
+    origin.strip().rstrip("/")
+    for origin in configured_origins.split(",")
+    if origin.strip()
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=list(set(frontend_origins)),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -654,3 +664,4 @@ def docker_recovery_history(
         })
 
     return history
+

@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Search,
@@ -7,7 +7,7 @@ import {
   FileText,
   RefreshCw,
 } from 'lucide-react'
-import { apiRequest } from '../services/api'
+import { apiRequest, getApiBaseUrl } from '../services/api'
 
 function LogExplorer() {
   const [logs, setLogs] = useState([])
@@ -76,7 +76,7 @@ function LogExplorer() {
       setUploading(true)
 
       const response = await fetch(
-        'http://127.0.0.1:8001/api/upload/csv',
+        `${getApiBaseUrl()}/api/upload/csv`,
         {
           method: 'POST',
           body: formData,
@@ -142,7 +142,7 @@ function LogExplorer() {
   }
 
   const formatTimestamp = (timestamp) => {
-    if (!timestamp) return '—'
+    if (!timestamp) return 'â€”'
 
     const date = new Date(timestamp)
 
@@ -321,15 +321,15 @@ function LogExplorer() {
                       </td>
 
                       <td className="p-4 font-medium text-slate-700">
-                        {log.source || '—'}
+                        {log.source || 'â€”'}
                       </td>
 
                       <td className="p-4 text-slate-600">
-                        {log.container_name || '—'}
+                        {log.container_name || 'â€”'}
                       </td>
 
                       <td className="min-w-64 p-4 text-slate-600">
-                        <p>{log.message || '—'}</p>
+                        <p>{log.message || 'â€”'}</p>
                         {log.parsed_template && (
                           <p className="mt-1 text-xs text-slate-400">
                             Template: {log.parsed_template}
@@ -363,3 +363,4 @@ function LogExplorer() {
 }
 
 export default LogExplorer
+

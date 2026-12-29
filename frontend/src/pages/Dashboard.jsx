@@ -12,7 +12,7 @@ import {
   Clock,
 } from 'lucide-react'
 
-import { apiRequest, default as API_BASE_URL } from '../services/api'
+import { apiRequest, getWebSocketUrl } from '../services/api'
 
 function Dashboard() {
   const [metrics, setMetrics] = useState(null)
@@ -41,7 +41,7 @@ function Dashboard() {
     fetchMetrics()
   }, [fetchMetrics])
 
-  // WebSocket connection for real-time Docker logs.
+  // Environment-based WebSocket connection for live Docker logs.
   useEffect(() => {
     let socket
     let reconnectTimer
@@ -52,10 +52,7 @@ function Dashboard() {
 
       setConnectionStatus('connecting')
 
-      const websocketUrl = API_BASE_URL.replace(
-        /^http/,
-        'ws'
-      ) + '/ws/live-logs'
+      const websocketUrl = getWebSocketUrl('/ws/live-logs')
 
       socket = new WebSocket(websocketUrl)
 
@@ -71,20 +68,19 @@ function Dashboard() {
 
           if (data.type !== 'log') return
 
+          const receivedLog = {
+            ...data,
+            receivedAt: new Date().toISOString(),
+          }
+
           setLiveLogs((previousLogs) => [
-            {
-              ...data,
-              receivedAt: new Date().toISOString(),
-            },
+            receivedLog,
             ...previousLogs,
           ].slice(0, 30))
 
           if (data.anomaly?.detected) {
             setLiveAnomalies((previousAnomalies) => [
-              {
-                ...data,
-                receivedAt: new Date().toISOString(),
-              },
+              receivedLog,
               ...previousAnomalies,
             ].slice(0, 20))
 
@@ -280,7 +276,7 @@ function Dashboard() {
           Backend connection failed: {error}
 
           <p className="mt-1">
-            Check that the FastAPI server is running on port 8001.
+            Check your backend deployment and API configuration.
           </p>
         </div>
       )}
