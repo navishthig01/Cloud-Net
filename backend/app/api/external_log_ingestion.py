@@ -15,6 +15,9 @@ from app.services.log_processing.live_log_storage import (
 from app.services.log_processing.live_anomaly_detector import (
     save_live_anomaly,
 )
+from app.services.incident_management.incident_manager import (
+    process_incidents,
+)
 
 router = APIRouter()
 parser = DrainLogParser()
@@ -62,13 +65,13 @@ def ingest_external_logs(
 
     for item in batch.logs:
         timestamp = item.timestamp or datetime.now(timezone.utc)
-
         parsed = parser.parse_message(item.message)
 
         identity = (
             f"{item.source}|{item.container_name or ''}|{item.event_id}"
             if item.event_id
-            else f"{item.source}|{item.container_name or ''}|{timestamp.isoformat()}|{item.message}"
+            else f"{item.source}|{item.container_name or ''}|"
+                 f"{timestamp.isoformat()}|{item.message}"
         )
 
         generated_id = (
@@ -96,6 +99,7 @@ def ingest_external_logs(
 
         saved_anomalies = []
         detected_count = 0
+        anomaly_ids = []
 
         for record, saved_record in zip(
             records,
@@ -115,6 +119,28 @@ def ingest_external_logs(
             if anomaly_result["saved"]:
                 saved_anomalies.append(anomaly_result)
 
+                anomaly_id = (
+                    anomaly_result.get("anomaly_id")
+                    or anomaly_result.get("id")
+                )
+
+                if anomaly_id is not None:
+                    anomaly_ids.append(anomaly_id)
+
+        incident_result = {
+            "success": True,
+            "created_incidents": 0,
+            "incidents": [],
+            "message": "No new anomalies to process.",
+        }
+
+        if anomaly_ids:
+            incident_result = process_incidents(
+                db,
+                window_minutes=5,
+                anomaly_ids=anomaly_ids,
+            )
+
         db.commit()
 
         return {
@@ -125,10 +151,9 @@ def ingest_external_logs(
             "anomalies_detected": detected_count,
             "anomalies_saved": len(saved_anomalies),
             "anomalies": saved_anomalies,
+            "incident_processing": incident_result,
         }
 
     except Exception:
         db.rollback()
         raise
-
-
